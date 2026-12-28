@@ -230,11 +230,7 @@
   --font-weight-bold: 700;
   --font-size-body: 1rem;
   --font-size-lead: 1.125rem;
-
-  /* Relative to the surrounding text, so the opening "Hi!" stays in its sentence. */
-  --font-size-greeting: 1.25em;
   --line-height-body: 1.5;
-  --line-height-inline: 1;
   --font-size-small: 0.8rem;
 
   /* Two lines below lg. A word is 5.5em wide. 12vw suits md; the 9vw + 1.25rem
@@ -255,8 +251,8 @@
   --space-4: 1rem;
   --space-6: 1.5rem;
 
-  /* Gap between the title and the intro, roomier on wide screens. */
-  --space-intro: clamp(2rem, 5vw, 3rem);
+  /* Gap between the title and the "Let's dive in" button, roomier on wide screens. */
+  --space-cta: clamp(2rem, 5vw, 3rem);
   --space-page: clamp(1rem, 6vw, 6rem);
 
   /* Below lg the title drops lower so it doesn't crowd the top of the screen. */
@@ -279,19 +275,9 @@
   --focus-ring-offset: 2px;
   --size-dot: 4px;
 
-  /* Keeps the intro to a comfortable line length. */
-  --size-measure: 34rem;
-
-  /* Icons that sit in a line of text, sized and nudged to the text around them. */
-  --size-inline-icon: 1em;
-  --size-inline-icon-wave: 1.2em;
-  --size-inline-icon-sun: 0.85em;
-  --offset-inline-icon: -0.15em;
-  --space-inline-icon: 0.1em;
-
-  /* The "Let's dive in" arrow: a little shorter than the capitals, centered on them. */
-  --size-cta-arrow: 0.7em;
-  --offset-cta-arrow: -0.05em;
+  /* The "Let's dive in" arrow: a little taller than the capitals, centered on them. */
+  --size-cta-arrow: 1.1em;
+  --offset-cta-arrow: -0.2em;
 
   /* Toast */
   --shadow-toast: 0 0.5rem 1.5rem color-mix(in srgb, var(--ink) 20%, transparent);
@@ -330,10 +316,9 @@
   /* When a key bottoms out: the 40% keyframe of key-press in Title.module.css. */
   --duration-key-land: calc(var(--duration-key-press) * 0.4);
 
-  /* Intro entrance: the paragraph, then the button, rise in after the title */
-  --duration-intro: 700ms;
-  --duration-intro-stagger: 120ms;
-  --distance-intro-rise: 0.75rem;
+  /* Button entrance: rises in after the title */
+  --duration-cta: 700ms;
+  --distance-cta-rise: 0.75rem;
 
   /* Title hover and press: a single key hops up and springs back */
   --duration-key-hop: 320ms;
