@@ -1,0 +1,12 @@
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  transition: opacity var(--duration-page-in) ease-out;
+}
+
+/* The duration comes from PageFade.tsx, which swaps the page once this ends. */
+.leaving {
+  opacity: 0;
+  transition: opacity var(--duration-page-out) ease-in;
+}
