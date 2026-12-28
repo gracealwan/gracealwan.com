@@ -1,4 +1,4 @@
-// Runs the production bundle in jsdom and fails if the version button never renders,
+// Runs the production bundle in jsdom and fails if the version button or menu never renders,
 // catching bundles that pass lint and typecheck but crash in the browser.
 import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
@@ -22,6 +22,11 @@ await new Promise((resolve) => setTimeout(resolve, RENDER_WAIT_MS));
 const button = window.document.querySelector('button[popovertarget="version-menu"]');
 if (!button) {
   process.stderr.write('Smoke test failed: version button did not render\n');
+  process.exit(1);
+}
+
+if (!window.document.querySelector('nav a[aria-current="page"]')) {
+  process.stderr.write('Smoke test failed: menu did not render with a selected page\n');
   process.exit(1);
 }
 

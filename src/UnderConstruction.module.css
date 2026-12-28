@@ -1,0 +1,7 @@
+/* Centered in the space above the floating menu. */
+.page {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding-bottom: var(--space-menu-clearance);
+}

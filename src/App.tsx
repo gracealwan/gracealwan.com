@@ -1,34 +1,20 @@
 import * as styles from "./App.module.css";
-import DiveArrow from "./DiveArrow";
+import Home from "./Home";
 import LightBulb from "./LightBulb";
-import Pool from "./Pool";
-import Title, { TITLE_ENTRANCE_STEPS } from "./Title";
-import Toast from "./Toast";
+import Menu from "./Menu";
+import { usePage } from "./router";
+import UnderConstruction from "./UnderConstruction";
 import VersionSwitcher from "./VersionSwitcher";
 
-const UNDER_CONSTRUCTION_TOAST_ID = "under-construction-toast";
-
 export default function App() {
+  const { path } = usePage();
   return (
-    <div
-      className={styles.app}
-      style={{ "--title-entrance-steps": TITLE_ENTRANCE_STEPS }}
-    >
-      <Title />
-      {/* Lowercase attributes: React 18 has no popover support and passes these through as-is. */}
-      <button
-        type="button"
-        className={styles.cta}
-        popovertarget={UNDER_CONSTRUCTION_TOAST_ID}
-        popovertargetaction="show"
-      >
-        Let’s dive in
-        <DiveArrow className={styles.arrow} />
-      </button>
-      <Pool />
+    <div className={styles.app}>
+      {/* Keyed so each page types its title in afresh. */}
+      {path === "/" ? <Home /> : <UnderConstruction key={path} />}
       <LightBulb />
       <VersionSwitcher />
-      <Toast id={UNDER_CONSTRUCTION_TOAST_ID} message="Under construction!" />
+      <Menu currentPath={path} />
     </div>
   );
 }

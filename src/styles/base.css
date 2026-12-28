@@ -17,7 +17,8 @@ body {
     --bg, --text, --heading, --link, --on-yellow, --on-pink-light, --accent-text,
     --shadow-1, --shadow-2, --shadow-3, --shadow-4, --shadow-5, --surface-card,
     --pool-wall-long, --pool-wall-short, --pool-ladder, --pool-board-top,
-    --pool-board-edge, --pool-board-tip, --pool-stand-front, --pool-stand-side;
+    --pool-board-edge, --pool-board-tip, --pool-stand-front, --pool-stand-side,
+    --glass-fill, --glass-item, --glass-shade, --glass-glint, --menu-icon;
   transition-duration: var(--duration-theme);
   transition-timing-function: ease;
 }

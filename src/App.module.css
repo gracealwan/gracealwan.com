@@ -1,14 +1,6 @@
 /* Positions the pool and clips where it bleeds off the screen. isolation keeps
-   the pool's negative z-index above the page background but behind the text.
-   The button waits for the title and starts as its last key lands; the delay is
-   built from the title's own timing (Title.module.css), so the two stay in step. */
+   the pool's negative z-index above the page background but behind the text. */
 .app {
-  --delay-cta: calc(
-    var(--duration-title-pause) +
-    (var(--title-entrance-steps) - 1) * var(--duration-key-stagger) +
-    var(--duration-key-land)
-  );
-
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -19,82 +11,9 @@
   padding: var(--space-page-top-narrow) var(--space-page) var(--space-page);
 }
 
-/* lg and up, matching Title's one-line breakpoint. */
+/* lg and up, matching the home title's one-line breakpoint. */
 @media (width >= 64rem) {
   .app {
     padding-top: var(--space-page-top-wide);
-  }
-}
-
-.cta {
-  align-self: flex-start;
-  margin-top: var(--space-cta);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--accent-text);
-  font: inherit;
-  font-size: var(--font-size-lead);
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
-  animation: cta-rise var(--duration-cta) var(--ease-out-expo) both paused;
-  animation-delay: var(--delay-cta);
-}
-
-.arrow {
-  height: var(--size-cta-arrow);
-  margin-left: var(--space-2);
-  vertical-align: var(--offset-cta-arrow);
-  transition: transform var(--duration-hover) var(--ease-out-expo);
-}
-
-@media (hover: hover) {
-  .cta:hover .arrow {
-    transform: translateX(var(--distance-nudge));
-  }
-}
-
-.cta:focus-visible {
-  border-radius: var(--radius-small);
-  outline: var(--border-width-thin) solid var(--accent-text);
-  outline-offset: var(--focus-ring-offset);
-}
-
-/* Title marks itself once its font is in and its keys start falling; the button
-   holds until then so it never arrives before the title. */
-.app:has([data-font-ready]) .cta {
-  animation-play-state: running;
-}
-
-@keyframes cta-rise {
-  from {
-    opacity: 0;
-    transform: translateY(var(--distance-cta-rise));
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes cta-fade {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cta {
-    animation-name: cta-fade;
-  }
-
-  .arrow {
-    transition-duration: 0s !important;
-    transform: none !important;
   }
 }

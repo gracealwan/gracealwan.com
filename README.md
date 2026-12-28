@@ -11,6 +11,12 @@ npm run build # verify, bundle to dist/, then smoke-test the bundle in jsdom
 `npm run build` is what Vercel runs on every push, so a lint error, type error, or
 a production bundle that fails to render blocks the deploy.
 
+## Adding a page
+
+Pages are listed in `src/pages.ts`. The build emits an HTML file for each, and the menu
+shows them in that order (add an icon in `src/Menu.tsx`). Pages without content yet
+show `src/UnderConstruction.tsx`.
+
 ## Cutting a new major version
 
 The version button (bottom-right) reads from `src/versions.ts`, a hand-maintained

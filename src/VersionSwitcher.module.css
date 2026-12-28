@@ -4,7 +4,7 @@
 
   position: fixed;
   right: var(--space-4);
-  bottom: var(--space-4);
+  bottom: var(--inset-version-bottom);
   font-size: var(--font-size-small);
   line-height: var(--line-height-tight);
   letter-spacing: var(--letter-spacing-wide);
@@ -43,7 +43,7 @@
 /* Popovers render in the top layer, so position against the viewport:
    right edge matches .root, bottom sits a little above the trigger. */
 .menu {
-  inset: auto var(--space-4) calc(var(--space-4) + var(--trigger-height) + var(--space-2)) auto;
+  inset: auto var(--space-4) calc(var(--inset-version-bottom) + var(--trigger-height) + var(--space-2)) auto;
   overflow: visible;
   margin: 0;
   padding: var(--space-1);

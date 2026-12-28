@@ -2,17 +2,29 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-title-row) var(--space-title-word);
-  margin: var(--space-title-ink-offset) 0 0 var(--space-title-ink-offset);
+  margin: 0;
   color: var(--heading);
   font-family: var(--font-family-display);
-  font-size: var(--font-size-display);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-display);
 }
 
+.hero {
+  margin: var(--space-title-ink-offset) 0 0 var(--space-title-ink-offset);
+  font-size: var(--font-size-display);
+}
+
+/* Longer text than the name, so it types in faster to land in about the same time. */
+.page {
+  --duration-key-stagger: var(--duration-key-stagger-fast);
+
+  justify-content: center;
+  font-size: var(--font-size-display-page);
+}
+
 /* lg (1024px) and up: both words on one line. */
 @media (width >= 64rem) {
-  .title {
+  .hero {
     flex-wrap: nowrap;
     font-size: var(--font-size-display-one-line);
   }
