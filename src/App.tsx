@@ -7,11 +7,10 @@ import UnderConstruction from "./UnderConstruction";
 import VersionSwitcher from "./VersionSwitcher";
 
 export default function App() {
-  const { path } = usePage();
+  const { path, name } = usePage();
   return (
     <div className={styles.app}>
-      {/* Keyed so each page types its title in afresh. */}
-      {path === "/" ? <Home /> : <UnderConstruction key={path} />}
+      {path === "/" ? <Home /> : <UnderConstruction title={name} />}
       <LightBulb />
       <VersionSwitcher />
       <Menu currentPath={path} />

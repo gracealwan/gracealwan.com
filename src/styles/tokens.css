@@ -293,9 +293,8 @@
      thirds of the screen, capped so it doesn't keep growing on xl and up. */
   --font-size-display-one-line: clamp(4rem, 6vw, 6.5rem);
 
-  /* "Under Construction": its longer word is about 12.8em wide, so 7vw just fits a
-     phone's page padding. Capped so both words share a line on large screens. */
-  --font-size-display-page: clamp(1rem, 6.6vw, 3.25rem);
+  /* Plain page titles, like About. */
+  --font-size-title: clamp(2rem, 5vw, 3rem);
   --line-height-tight: 1rem;
   --line-height-display: 1.1;
   --letter-spacing-wide: 0.02em;
@@ -377,7 +376,6 @@
   --duration-title-pause: 150ms;
   --duration-key-press: 700ms;
   --duration-key-stagger: 75ms;
-  --duration-key-stagger-fast: 40ms;
   --distance-key-drop: -0.4em;
   --distance-key-travel: 0.05em;
   --scale-key-squash: 0.9;

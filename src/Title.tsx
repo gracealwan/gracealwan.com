@@ -1,13 +1,17 @@
 import * as styles from './Title.module.css';
 
+const NAME = 'Grace Alwan';
+
+// The entrance steps through every position in NAME, the space included, so other
+// content can time itself to start once the last key lands.
+export const TITLE_ENTRANCE_STEPS = NAME.length;
+
 // Each letter is its own key so the entrance can type them in one by one. Indexes are
-// positions in the text, so the space between words takes a beat, like hitting the spacebar.
-function splitIntoKeys(text: string) {
-  return text.split(' ').map((word, wordIndex, words) => {
-    const start = words.slice(0, wordIndex).join(' ').length + (wordIndex > 0 ? 1 : 0);
-    return { start, keys: [...word].map((letter, offset) => ({ letter, index: start + offset })) };
-  });
-}
+// positions in NAME, so the space between words takes a beat, like hitting the spacebar.
+const WORDS = NAME.split(' ').map((word, wordIndex, words) => {
+  const start = words.slice(0, wordIndex).join(' ').length + (wordIndex > 0 ? 1 : 0);
+  return { start, keys: [...word].map((letter, offset) => ({ letter, index: start + offset })) };
+});
 
 // A clicked or tapped key blips down, launches, does a sideways somersault in the air,
 // and lands with a small squash. The jump and the spin are separate animations so the
@@ -105,11 +109,12 @@ function playWhenFontLoads(title: HTMLHeadingElement) {
     reveal();
     return Promise.resolve();
   }
-  return document.fonts.load(`1em ${getComputedStyle(title).fontFamily}`, title.ariaLabel ?? '').then(reveal, reveal);
+  return document.fonts.load(`1em ${getComputedStyle(title).fontFamily}`, NAME).then(reveal, reveal);
 }
 
 // One delegated listener covers every key. The heading owns it, so it goes away with
-// the element and needs no cleanup. The idle flips count from when the keys appear.
+// the element and needs no cleanup. The idle flips count from when the
+// keys appear.
 function setUpTitle(title: HTMLHeadingElement | null) {
   if (!title) return;
   let restartIdleFlips: (() => void) | undefined;
@@ -125,16 +130,10 @@ function setUpTitle(title: HTMLHeadingElement | null) {
   });
 }
 
-interface TitleProps {
-  text: string;
-  // `hero` is the home page's name; `page` is smaller and centered.
-  variant: 'hero' | 'page';
-}
-
-export default function Title({ text, variant }: TitleProps) {
+export default function Title() {
   return (
-    <h1 ref={setUpTitle} className={`${styles.title} ${styles[variant]}`} aria-label={text}>
-      {splitIntoKeys(text).map(({ start, keys }) => (
+    <h1 ref={setUpTitle} className={styles.title} aria-label={NAME}>
+      {WORDS.map(({ start, keys }) => (
         <span key={start} className={styles.word} aria-hidden="true">
           {keys.map(({ letter, index }) => (
             <span key={index} className={styles.key} style={{ '--i': index }}>
