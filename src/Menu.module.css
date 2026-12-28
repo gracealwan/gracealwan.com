@@ -1,0 +1,172 @@
+/* A bar of frosted glass floating over the bottom of the page. The blur and extra
+   saturation pick up whatever is behind it; the inset highlights read as light
+   catching the rim. */
+.menu {
+  position: fixed;
+  inset: auto 0 var(--space-4);
+  display: flex;
+  gap: var(--space-menu-gap);
+  width: var(--width-menu);
+  margin: 0 auto;
+  padding: var(--space-menu);
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: var(--glass-filter);
+}
+
+/* The bright rim: a gradient border, masked so only the edge itself paints. */
+.menu::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: var(--border-width-thin);
+  border-radius: inherit;
+  background: var(--glass-rim);
+  mask: linear-gradient(currentcolor 0 0) content-box exclude, linear-gradient(currentcolor 0 0);
+  pointer-events: none;
+}
+
+.item {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  height: var(--size-menu-item);
+  padding: 0 var(--space-menu-item);
+  border-radius: var(--radius-pill);
+  background: var(--glass-item);
+  color: var(--menu-icon);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  transition:
+    color var(--duration-menu) ease,
+    transform var(--duration-menu) var(--ease-out-back);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The selected pill's gradient. A gradient can't transition, so it sits on its own
+   layer and fades. */
+.item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-index-behind);
+  border-radius: inherit;
+  background: var(--menu-selected);
+  box-shadow: var(--shadow-menu-selected);
+  opacity: 0;
+  transition: opacity var(--duration-menu) ease;
+}
+
+.icon {
+  flex: none;
+  width: var(--size-menu-icon);
+  height: var(--size-menu-icon);
+}
+
+/* Zero wide until selected. A grid track can animate from nothing to the label's
+   own width, which `width` can't. */
+.label {
+  display: grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns var(--duration-menu) var(--ease-out-expo);
+}
+
+/* Leaves at once, before the pill narrows, so letters aren't seen being cut off. */
+.label-text {
+  overflow: hidden;
+  min-width: 0;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--duration-press) ease-out;
+}
+
+/* Padding here, not a flex gap, so it collapses along with the label. */
+.label-text::before {
+  content: '';
+  display: inline-block;
+  width: var(--space-2);
+}
+
+.item[aria-current] {
+  color: var(--menu-selected-text);
+}
+
+.item[aria-current]::before {
+  opacity: 1;
+}
+
+.item[aria-current] .label {
+  grid-template-columns: 1fr;
+}
+
+/* Arrives once the pill has mostly opened. */
+.item[aria-current] .label-text {
+  opacity: 1;
+  transition: opacity var(--duration-enter-fade) ease-out var(--duration-menu-label-delay);
+}
+
+.item:active {
+  transform: scale(var(--scale-menu-press));
+  transition-duration: var(--duration-press);
+}
+
+/* Names an icon on hover or keyboard focus; the selected one already shows its label. */
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + var(--space-4));
+  left: 50%;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  color: var(--text);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-tight);
+  opacity: 0;
+  transform: translate(-50%, var(--distance-rise));
+  transition:
+    opacity var(--duration-hover-fade) ease-out,
+    transform var(--duration-hover) var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.item:focus-visible:not([aria-current]) .tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: hover) {
+  .item:hover:not([aria-current]) {
+    color: var(--text);
+  }
+
+  .item:hover:not([aria-current]) .tooltip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.item:focus-visible {
+  outline: var(--border-width-focus) solid var(--accent-text);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .menu {
+    background: var(--surface-card);
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .label,
+  .tooltip {
+    transition-duration: 0s !important;
+  }
+
+  .item:active {
+    transform: none;
+  }
+}

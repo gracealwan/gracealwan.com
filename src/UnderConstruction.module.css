@@ -1,0 +1,25 @@
+/* Centered in the space above the floating menu. */
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-menu-clearance);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  color: var(--heading);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-display);
+}
+
+.body {
+  margin: 0;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}

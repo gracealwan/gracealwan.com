@@ -1,12 +1,15 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const { pages, pageTitle } = require('./src/pages.ts');
 
 module.exports = (_env, argv) => ({
   entry: './src/index.tsx',
   output: {
     path: path.resolve(__dirname, 'dist'),
     filename: 'bundle.js',
+    // Absolute, so pages in subfolders load the same bundle.
+    publicPath: '/',
     clean: true,
   },
   resolve: { extensions: ['.ts', '.tsx', '.js'] },
@@ -35,9 +38,15 @@ module.exports = (_env, argv) => ({
     ],
   },
   plugins: [
-    new HtmlWebpackPlugin({
-      template: './public/index.html',
-    }),
+    // One HTML file per page (about/index.html and so on), all running the same bundle.
+    ...pages.map(
+      (page) =>
+        new HtmlWebpackPlugin({
+          template: './public/index.html',
+          filename: path.posix.join('.', page.path, 'index.html'),
+          title: pageTitle(page),
+        }),
+    ),
     new MiniCssExtractPlugin(),
   ],
   devServer: {

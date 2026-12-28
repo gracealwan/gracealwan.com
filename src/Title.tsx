@@ -77,11 +77,13 @@ function flipKey(key: Element) {
 }
 
 // Returns a function that restarts the countdown, for when a visitor clicks a key.
+// Stops for good once the title has left the page.
 function flipKeysWhileIdle(title: HTMLHeadingElement) {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const flipAfter = (delayMs: number) => {
     clearTimeout(timer);
     timer = setTimeout(() => {
+      if (!title.isConnected) return;
       // A background tab keeps firing timers but doesn't run animations, so flips
       // would pile up and all play at once when the visitor comes back.
       if (!document.hidden) {
@@ -111,8 +113,8 @@ function playWhenFontLoads(title: HTMLHeadingElement) {
 }
 
 // One delegated listener covers every key. The heading owns it, so it goes away with
-// the element and needs no cleanup. The title never unmounts, so the idle flips run
-// for the life of the page, counting from when the keys appear.
+// the element and needs no cleanup. The idle flips count from when the
+// keys appear.
 function setUpTitle(title: HTMLHeadingElement | null) {
   if (!title) return;
   let restartIdleFlips: (() => void) | undefined;

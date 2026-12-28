@@ -145,6 +145,36 @@
   initial-value: transparent;
 }
 
+@property --glass-fill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --glass-item {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --glass-shade {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --glass-glint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --menu-icon {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
 :root {
   /* Core colors */
   --yellow: #FFD104;
@@ -223,6 +253,27 @@
   --bulb-cap: var(--heading);
   --bulb-glass: var(--heading);
 
+  /* Floating menu: clear glass that brightens what is behind it, with a lit rim. */
+  --glass-fill: color-mix(in srgb, #FFF 42%, transparent);
+  --glass-item: color-mix(in srgb, var(--stone-1) 65%, transparent);
+  --glass-shade: color-mix(in srgb, var(--ink) 16%, transparent);
+  --glass-glint: color-mix(in srgb, #FFF 85%, transparent);
+  --menu-icon: color-mix(in srgb, var(--ink) 78%, transparent);
+  --glass-filter: blur(14px) saturate(180%);
+  --glass-rim: linear-gradient(160deg, var(--glass-glint), transparent 35%, transparent 65%, var(--glass-glint));
+  --shadow-glass:
+    0 0.75rem 2rem var(--glass-shade),
+    0 0.125rem 0.375rem var(--glass-shade),
+    inset 0 0.125rem 0.375rem var(--glass-glint),
+    inset 0 -0.25rem 0.625rem color-mix(in srgb, var(--glass-glint) 40%, transparent);
+
+  /* The selected pill: the pool's pink to yellow, with a glint along its top edge. */
+  --menu-selected: linear-gradient(100deg, var(--pink-light), var(--yellow));
+  --menu-selected-text: var(--ink);
+  --shadow-menu-selected:
+    inset 0 1px 1px color-mix(in srgb, #FFF 70%, transparent),
+    inset 0 -2px 4px color-mix(in srgb, var(--pink) 25%, transparent);
+
   /* Typography */
   --font-family-base: "Nunito", sans-serif;
   --font-family-display: "Libertinus Keyboard", serif;
@@ -241,6 +292,9 @@
   /* One line at lg+. The whole name is about 11em wide, so 6vw takes about two
      thirds of the screen, capped so it doesn't keep growing on xl and up. */
   --font-size-display-one-line: clamp(4rem, 6vw, 6.5rem);
+
+  /* Plain page titles, like About. */
+  --font-size-title: clamp(2rem, 5vw, 3rem);
   --line-height-tight: 1rem;
   --line-height-display: 1.1;
   --letter-spacing-wide: 0.02em;
@@ -279,8 +333,21 @@
   --size-cta-arrow: 1.1em;
   --offset-cta-arrow: -0.2em;
 
-  /* Toast */
-  --shadow-toast: 0 0.5rem 1.5rem color-mix(in srgb, var(--ink) 20%, transparent);
+  /* Floating menu. Item padding shrinks with the screen so all six fit on phones. */
+  --width-menu: fit-content;
+  --size-menu-item: 2.75rem;
+  --size-menu-icon: 1.25rem;
+  --space-menu: 0.375rem;
+  --space-menu-gap: 0.25rem;
+  --space-menu-item: clamp(0.3125rem, 10vw - 1.8125rem, 0.75rem);
+  --space-menu-clearance: calc(var(--size-menu-item) + 2 * var(--space-menu) + var(--space-4));
+  --border-width-focus: 2px;
+  --scale-menu-press: 0.92;
+  --duration-menu: 420ms;
+  --duration-menu-label-delay: 140ms;
+
+  /* The version button moves above the menu where they would overlap. */
+  --inset-version-bottom: calc(var(--space-menu-clearance) + var(--space-4));
 
   /* Interaction */
   --opacity-muted: 0.7;
@@ -394,6 +461,18 @@
   }
 }
 
+/* md (768px) and up: a roomier menu, with space beside it for the version button. */
+@media (width >= 48rem) {
+  :root {
+    --size-menu-item: 3rem;
+    --size-menu-icon: 1.375rem;
+    --space-menu: 0.5rem;
+    --space-menu-gap: 0.5rem;
+    --space-menu-item: 1.125rem;
+    --inset-version-bottom: var(--space-4);
+  }
+}
+
 /* lg (1024px) and up: left and down. The drop is 4.5rem up to 1280px, then grows
    with the screen so xl sits lower. */
 @media (width >= 64rem) {
@@ -434,6 +513,13 @@
     --pool-stand-front: var(--charcoal-deck-1);
     --pool-stand-side: var(--charcoal-deck-4);
 
+    /* Floating menu: smoked glass, so light icons stay readable over the bright pool. */
+    --glass-fill: color-mix(in srgb, var(--warm-charcoal) 58%, transparent);
+    --glass-item: color-mix(in srgb, #FFF 9%, transparent);
+    --glass-shade: color-mix(in srgb, #000 45%, transparent);
+    --glass-glint: color-mix(in srgb, #FFF 32%, transparent);
+    --menu-icon: color-mix(in srgb, var(--paper) 85%, transparent);
+
     color-scheme: dark;
   }
 }
@@ -466,6 +552,13 @@
   --pool-board-tip: var(--charcoal-deck-4);
   --pool-stand-front: var(--charcoal-deck-1);
   --pool-stand-side: var(--charcoal-deck-4);
+
+  /* Floating menu: smoked glass, so light icons stay readable over the bright pool. */
+  --glass-fill: color-mix(in srgb, var(--warm-charcoal) 58%, transparent);
+  --glass-item: color-mix(in srgb, #FFF 9%, transparent);
+  --glass-shade: color-mix(in srgb, #000 45%, transparent);
+  --glass-glint: color-mix(in srgb, #FFF 32%, transparent);
+  --menu-icon: color-mix(in srgb, var(--paper) 85%, transparent);
 
   color-scheme: dark;
 }
