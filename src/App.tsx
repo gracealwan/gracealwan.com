@@ -1,19 +1,18 @@
 import * as styles from "./App.module.css";
-import Home from "./Home";
 import LightBulb from "./LightBulb";
 import Menu from "./Menu";
+import PageFade from "./PageFade";
 import { usePage } from "./router";
-import UnderConstruction from "./UnderConstruction";
 import VersionSwitcher from "./VersionSwitcher";
 
 export default function App() {
-  const { path, name } = usePage();
+  const page = usePage();
   return (
     <div className={styles.app}>
-      {path === "/" ? <Home /> : <UnderConstruction title={name} />}
+      <PageFade page={page} />
       <LightBulb />
       <VersionSwitcher />
-      <Menu currentPath={path} />
+      <Menu currentPath={page.path} />
     </div>
   );
 }
