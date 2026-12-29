@@ -1,5 +1,4 @@
 import { MapPin } from 'lucide-react';
-import * as layout from './About.module.css';
 import photo from './assets/images/fitness.webp';
 import ClassTime from './ClassTime';
 import * as styles from './Fitness.module.css';
@@ -14,11 +13,11 @@ const GRIND_HOUSE_CLASSES = [
   { id: 'brooklyn', time: 'Cycle: Mondays 7:30am', area: 'BK', address: '203 Berry St, Brooklyn, NY 11249' },
 ];
 
-// Laid out like About, so the two pages match.
+// The photo is full length below the text on phones, and beside it on wider screens.
 export default function Fitness() {
   return (
-    <main className={layout.page}>
-      <div className={layout.prose}>
+    <main className={styles.page}>
+      <div className={styles.prose}>
         <Keys text="Fitness" />
         <p>
           {INTRO}
@@ -27,11 +26,6 @@ export default function Fitness() {
           </a>{' '}
           if you’d like to learn more!
         </p>
-      </div>
-      <div className={layout['photo-key']}>
-        <img className={layout.photo} src={photo} alt="Grace smiling with arms crossed" />
-      </div>
-      <div className={layout.prose}>
         <p>You can train with me here:</p>
         <section className={styles.studio}>
           <h2>Grind House</h2>
@@ -50,6 +44,9 @@ export default function Fitness() {
           <h2>Club Studio</h2>
           <p>Coming soon!</p>
         </section>
+      </div>
+      <div className={styles['photo-key']}>
+        <img className={styles.photo} src={photo} alt="Grace smiling with arms crossed" />
       </div>
     </main>
   );

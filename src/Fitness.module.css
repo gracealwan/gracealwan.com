@@ -1,4 +1,49 @@
-/* The page layout and photo frame come from About.module.css. */
+/* One column on phones, ending with the full-length photo. From md up the photo moves to
+   the right of the text. */
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--width-about);
+  padding-bottom: var(--space-about-end);
+  font-size: var(--font-size-prose);
+  line-height: var(--line-height-prose);
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+  max-width: var(--width-prose);
+}
+
+.prose h1 {
+  /* As on About, the title sits closer to the text than paragraphs do to each other. */
+  margin-bottom: calc(var(--space-4) - var(--space-6));
+}
+
+.prose p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* A keycap frame, thicker on the right and bottom like the title's keys. */
+.photo-key {
+  box-sizing: border-box;
+  max-width: var(--width-prose);
+  border: var(--width-key-frame) solid var(--heading);
+  border-right-width: var(--width-key-frame-side);
+  border-bottom-width: var(--width-key-frame-side);
+  border-radius: var(--radius-key-frame);
+  background: var(--heading);
+}
+
+.photo {
+  display: block;
+  width: var(--size-full);
+  height: auto;
+  border-radius: var(--radius-key-frame-face);
+}
+
 .link {
   color: var(--accent-text);
   text-underline-offset: var(--focus-ring-offset);
@@ -32,4 +77,26 @@
   margin-left: var(--space-1);
   color: var(--heading);
   vertical-align: -0.125em;
+}
+
+@media (width >= 48rem) {
+  .page {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: var(--space-about-gap);
+    align-items: start;
+
+    /* Keeps the page clear of the light bulb, which stays put as the page scrolls. */
+    padding-right: calc(var(--size-bulb) + var(--space-6));
+  }
+
+  .photo-key {
+    max-width: var(--width-photo);
+  }
+
+  /* Crops to the hips, so the photo and the text are about the same height. */
+  .photo {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top;
+  }
 }
