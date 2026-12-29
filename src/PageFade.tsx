@@ -1,6 +1,7 @@
 // oxlint-disable-next-line no-restricted-imports -- the old page has to stay rendered while it fades out, after the URL has already changed; CSS alone can't hold it.
 import { useEffect, useState } from 'react';
 import About from './About';
+import Contact from './Contact';
 import Home from './Home';
 import * as styles from './PageFade.module.css';
 import type { Page } from './pages';
@@ -16,6 +17,7 @@ interface PageFadeProps {
 function PageContent({ page }: PageFadeProps) {
   if (page.path === '/') return <Home />;
   if (page.path === '/about') return <About />;
+  if (page.path === '/contact') return <Contact />;
   if (page.path === '/writing') return <Writing />;
   return <UnderConstruction title={page.name} />;
 }

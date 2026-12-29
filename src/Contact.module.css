@@ -1,0 +1,68 @@
+.page {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--width-prose);
+  padding-bottom: var(--space-about-end);
+  font-size: var(--font-size-prose);
+  line-height: var(--line-height-prose);
+}
+
+.page h1 {
+  margin-bottom: var(--space-2);
+}
+
+.page p {
+  margin: 0;
+}
+
+.greeting {
+  font-weight: var(--font-weight-bold);
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.email a {
+  color: var(--accent-text);
+  font-weight: var(--font-weight-bold);
+  text-underline-offset: var(--distance-nudge);
+}
+
+.socials {
+  display: flex;
+  gap: var(--space-6);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* As on the copy button, padding widens the tap area without adding space. */
+.social {
+  display: flex;
+  margin: calc(-1 * var(--space-2));
+  padding: var(--space-2);
+  border-radius: var(--radius-card);
+  color: var(--heading);
+}
+
+.logo {
+  width: var(--size-contact-icon);
+  height: var(--size-contact-icon);
+  fill: currentcolor;
+}
+
+@media (hover: hover) {
+  .social:hover {
+    opacity: var(--opacity-muted);
+  }
+}
+
+.email a:focus-visible,
+.social:focus-visible {
+  outline: var(--border-width-focus) solid var(--link);
+  outline-offset: var(--focus-ring-offset);
+}

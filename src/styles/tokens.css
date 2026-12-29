@@ -456,6 +456,10 @@
   --radius-key-frame: 1rem;
   --radius-key-frame-face: 0.75rem;
 
+  /* Contact page */
+  --size-contact-icon: 1.5rem;
+  --size-copy-icon: 1.125rem;
+
   /* Writing page */
   --width-article: 48rem;
   --space-writing-gap: 2.5rem;
