@@ -1,6 +1,6 @@
 .page {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-2);
   max-width: var(--width-prose);
   padding-bottom: var(--space-about-end);
   font-size: var(--font-size-prose);
@@ -8,16 +8,14 @@
 }
 
 .page h1 {
-  /* The title sits closer to the greeting than paragraphs do to each other. */
-  margin-bottom: calc(var(--space-4) - var(--space-6));
+  margin-bottom: var(--space-2);
 }
 
 .page p {
   margin: 0;
 }
 
-.page .greeting {
-  margin-bottom: calc(var(--space-2) - var(--space-6));
+.greeting {
   font-weight: var(--font-weight-bold);
 }
 
@@ -25,7 +23,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-4);
 }
 
 .email a {
@@ -36,24 +34,18 @@
 
 .socials {
   display: flex;
-  gap: var(--space-4);
-  margin: 0;
+  gap: var(--space-6);
+  margin: var(--space-2) 0 0;
   padding: 0;
   list-style: none;
 }
 
-/* Small keycaps, thicker on the right and bottom like the title's keys. */
+/* As on the copy button, padding widens the tap area without adding space. */
 .social {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--size-contact-key);
-  height: var(--size-contact-key);
-  border: var(--width-key-frame) solid var(--heading);
-  border-right-width: var(--width-contact-key-side);
-  border-bottom-width: var(--width-contact-key-side);
-  border-radius: var(--radius-key-frame-face);
-  background: var(--bg);
+  margin: calc(-1 * var(--space-2));
+  padding: var(--space-2);
+  border-radius: var(--radius-card);
   color: var(--heading);
 }
 
@@ -65,7 +57,7 @@
 
 @media (hover: hover) {
   .social:hover {
-    background: var(--surface-card);
+    opacity: var(--opacity-muted);
   }
 }
 

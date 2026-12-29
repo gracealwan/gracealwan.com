@@ -1,10 +1,13 @@
+/* Just the icon. The padding widens the tap area, and the negative margin keeps it
+   from adding space around the button. */
 .button {
   display: inline-flex;
+  margin: calc(-1 * var(--space-2));
   padding: var(--space-2);
   border: 0;
   border-radius: var(--radius-card);
-  background: var(--surface-card);
-  color: inherit;
+  background: none;
+  color: var(--heading);
   cursor: pointer;
 }
 
@@ -15,7 +18,7 @@
 
 @media (hover: hover) {
   .button:hover {
-    color: var(--accent-text);
+    opacity: var(--opacity-muted);
   }
 }
 
