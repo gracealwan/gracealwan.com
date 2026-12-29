@@ -1,12 +1,12 @@
 // oxlint-disable-next-line no-restricted-imports -- the old page has to stay rendered while it fades out, after the URL has already changed; CSS alone can't hold it.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import About from './About';
+import Career from './Career';
 import Contact from './Contact';
 import Fitness from './Fitness';
 import Home from './Home';
 import * as styles from './PageFade.module.css';
-import type { Page } from './pages';
-import UnderConstruction from './UnderConstruction';
+import type { Page, PagePath } from './pages';
 import Writing from './Writing';
 
 const FADE_OUT_MS = 180;
@@ -15,20 +15,21 @@ interface PageFadeProps {
   page: Page;
 }
 
-function PageContent({ page }: PageFadeProps) {
-  if (page.path === '/') return <Home />;
-  if (page.path === '/about') return <About />;
-  if (page.path === '/fitness') return <Fitness />;
-  if (page.path === '/contact') return <Contact />;
-  if (page.path === '/writing') return <Writing />;
-  return <UnderConstruction title={page.name} />;
-}
+const CONTENT: Record<PagePath, ComponentType> = {
+  '/': Home,
+  '/about': About,
+  '/career': Career,
+  '/fitness': Fitness,
+  '/writing': Writing,
+  '/contact': Contact,
+};
 
 // Fades the old page out, swaps, then fades the new one in. Going back to the page that
 // is still fading out just brings it back.
 export default function PageFade({ page }: PageFadeProps) {
   const [shown, setShown] = useState(page);
   const leaving = shown !== page;
+  const Content = CONTENT[shown.path];
 
   useEffect(() => {
     if (!leaving) return undefined;
@@ -41,7 +42,7 @@ export default function PageFade({ page }: PageFadeProps) {
       className={`${styles.content} ${leaving ? styles.leaving : ''}`}
       style={{ '--duration-page-out': `${FADE_OUT_MS}ms` }}
     >
-      <PageContent page={shown} />
+      <Content />
     </div>
   );
 }

@@ -39,7 +39,7 @@ module.exports = (_env, argv) => ({
         generator: { filename: 'fonts/[name].[contenthash:8][ext]' },
       },
       {
-        test: /\.webp$/,
+        test: /\.(webp|svg)$/,
         type: 'asset/resource',
         generator: { filename: 'images/[name].[contenthash:8][ext]' },
       },

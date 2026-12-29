@@ -14,8 +14,8 @@ a production bundle that fails to render blocks the deploy.
 ## Adding a page
 
 Pages are listed in `src/pages.ts`. The build emits an HTML file for each, and the menu
-shows them in that order (add an icon in `src/Menu.tsx`). Pages without content yet
-show `src/UnderConstruction.tsx`.
+shows them in that order (add an icon in `src/Menu.tsx`). Add the page's component
+to `src/PageFade.tsx`.
 
 ## Articles on the Writing page
 
