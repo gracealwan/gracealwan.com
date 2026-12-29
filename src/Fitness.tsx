@@ -7,9 +7,9 @@ import { followLink } from './router';
 const INTRO =
   'After 2 years of working towards this goal, I am officially one of New York’s newest fitness instructors. The NY fitness industry is really competitive and really interesting, so ';
 
-const GRINDHOUSE_CLASSES = [
-  { id: 'manhattan', time: 'Wednesdays 7am', area: 'MNHTTN', address: '47 W 17th St, New York, NY 10011' },
-  { id: 'brooklyn', time: 'Mondays 7:30am', area: 'BK', address: '203 Berry St, Brooklyn, NY 11249' },
+const GRIND_HOUSE_CLASSES = [
+  { id: 'manhattan', time: 'Cycle: Wednesdays 7am', area: 'MNHTTN', address: '47 W 17th St, New York, NY 10011' },
+  { id: 'brooklyn', time: 'Cycle: Mondays 7:30am', area: 'BK', address: '203 Berry St, Brooklyn, NY 11249' },
 ];
 
 export default function Fitness() {
@@ -26,9 +26,9 @@ export default function Fitness() {
       </p>
       <p>You can train with me here:</p>
       <section className={styles.studio}>
-        <h2>Grindhouse</h2>
+        <h2>Grind House</h2>
         <ul className={styles.classes}>
-          {GRINDHOUSE_CLASSES.map(({ id, time, area, address }) => (
+          {GRIND_HOUSE_CLASSES.map(({ id, time, area, address }) => (
             <li key={id}>
               <ClassTime id={`address-${id}`} address={address}>
                 {time} <span className={styles.area}>{area}</span>
