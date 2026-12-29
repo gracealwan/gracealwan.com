@@ -456,6 +456,14 @@
   --radius-key-frame: 1rem;
   --radius-key-frame-face: 0.75rem;
 
+  /* Career page */
+  --width-career: 48rem;
+  --width-card-side: 0.375rem;
+  --size-card-logo: 2.75rem;
+  --width-card-logo: 6.5rem;
+  --filter-black-logo: none;
+  --font-size-card-title: 1.25rem;
+
   /* Contact page */
   --size-contact-icon: 1.5rem;
   --size-copy-icon: 1.125rem;
@@ -544,6 +552,9 @@
     --glass-glint: color-mix(in srgb, #FFF 32%, transparent);
     --menu-icon: color-mix(in srgb, var(--paper) 85%, transparent);
 
+    /* Black logos on the Career page turn white. */
+    --filter-black-logo: invert(1);
+
     color-scheme: dark;
   }
 }
@@ -583,6 +594,9 @@
   --glass-shade: color-mix(in srgb, #000 45%, transparent);
   --glass-glint: color-mix(in srgb, #FFF 32%, transparent);
   --menu-icon: color-mix(in srgb, var(--paper) 85%, transparent);
+
+  /* Black logos on the Career page turn white. */
+  --filter-black-logo: invert(1);
 
   color-scheme: dark;
 }
