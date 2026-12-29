@@ -3,7 +3,7 @@ import photo from './assets/images/grace.webp';
 import Keys from './Keys';
 
 const INTRO =
-  'I am a Product Engineer by day and a fitness instructor by night (and very early mornings!). I moved to NYC right after graduating from Stanford University and haven’t looked back - the city has my heart!';
+  'I am a Strategic FDE by day and a fitness instructor by night (and very early mornings!). I moved to NYC right after graduating from Stanford University and haven’t looked back - the city has my heart!';
 const ENGINEERING =
   'I began studying Computer Science my freshman year at Stanford (shocker!), and soon found my passion in Human-Computer Interaction. I’m a very people-centered engineer, so my work is heavily influenced by product, UX, psychology, society - all the things that contribute to bringing joy to our lives, rather than detracting from them (if you can’t tell, joy is my north star in life. I’m unashamedly a very happy-go-lucky person!).';
 const SWIMMING =
