@@ -2,6 +2,7 @@
 export interface CareerEntry {
   title: string;
   organization?: string;
+  place?: string;
   dates: string;
   badge?: string;
   bullets?: readonly string[];
@@ -15,13 +16,99 @@ interface CareerTab {
   entries: readonly CareerEntry[];
 }
 
-export const careerTabs: readonly CareerTab[] = [
+const EXPERIENCE: readonly CareerEntry[] = [
+  { title: 'Coming soon', dates: 'Jan 2027' },
   {
-    id: 'experience',
-    name: 'Experience',
-    entries: [{ title: 'Coming soon', dates: 'Jan 2027' }],
+    title: 'Founding Product Engineer',
+    organization: 'Goblins',
+    place: 'New York',
+    dates: 'Jan 2026 - Jul 2026',
+    badge: 'Small Startup',
+    bullets: [
+      'AI math tutoring platform with multimodal AI integration serving thousands of students. TypeScript monorepo, Effect backend, Zero client sync, SST managed infrastructure.',
+      'Owned conversion and activation PLG motions, 4x-ing our conversion rate in 3 months.',
+      'Conducted 20+ user interviews weekly, and implemented our own AB testing and event framework to make data-informed product decisions.',
+      'Created and maintained agent automations for metrics and user outreach reporting.',
+      'Implemented AI reasoning over student work to produce assignment summaries with dynamically generated frontends.',
+      'Managed customer relationships, seeking out feedback and delivering instant product support.',
+    ],
   },
-  { id: 'education', name: 'Education', entries: [] },
-  { id: 'speaking', name: 'Speaking', entries: [] },
+  {
+    title: 'Software Engineer',
+    organization: 'Bloomberg',
+    place: 'New York',
+    dates: 'Aug 2023 - Jan 2026',
+    bullets: [
+      'Built and maintained a complex, distributed React application and workflow orchestration platform for on-prem internal compute provisioning, contributing across the stack in React, TypeScript, Go, and Python.',
+      'Served as the UX and product point-person for the internal developer org, leading user research, interaction design, and product planning in addition to core engineering responsibilities.',
+      'Led end-to-end project execution from discovery and UX design through implementation, balancing technical constraints with usability and scalability.',
+      'Regularly delivered internal talks on how the team leverages UX design to build developer-friendly tools.',
+      'Led the org’s Women in Tech community group, hosting mentorship programs, tech talks, and networking events.',
+      'Participated heavily in the entry-level recruiting effort, traveling on campus and to conferences to conduct in-person interviews and represent the company.',
+    ],
+  },
+  {
+    title: 'Software Engineering Intern',
+    organization: 'Snap Inc.',
+    place: 'New York',
+    dates: 'Jun 2022 - Sep 2022',
+    bullets: [
+      'Designed, developed, and shipped growth-interaction features on the Android platform.',
+      'Conducted AB testing, collected usage data, and led launch candidate discussions with experiment results.',
+    ],
+  },
+  {
+    title: 'Frontend Engineer Intern',
+    organization: 'REX',
+    dates: 'Sep 2020 - Dec 2020',
+    bullets: [
+      'Rapidly learned and began contributing as a website developer on the Product team, with extensive use of React, Material UI, JavaScript, and JSX, as well as legacy work in CSS.',
+      'Redesigned web components, with ownership over a new navigation system (from design to implementation) and the Rextionary101 page, a glossary and marketing/SEO effort.',
+    ],
+  },
+  {
+    title: 'Explore Intern',
+    organization: 'Microsoft',
+    dates: 'Jun 2020 - Sep 2020',
+    bullets: [
+      'Interned with the Azure Front Door team, under the Cloud & AI organization.',
+      'Engineered a service to communicate with and maintain Microsoft’s Azure cloud servers in a safe, easy, and auditable manner, working extensively with C#, git, and Microsoft’s large code base.',
+      'Learned a great deal about cloud computing and networking, and gained both Developer and Program Manager experience through the Explore program.',
+      'Participated enthusiastically in the Women at Microsoft community and created an intern-led initiative about mental health in the workplace.',
+    ],
+  },
+];
+
+const EDUCATION: readonly CareerEntry[] = [
+  {
+    title: 'Master of Science, Computer Science',
+    organization: 'Stanford University',
+    dates: 'May 2021 - May 2023',
+  },
+  {
+    title: 'Bachelor’s degree, Computer Science',
+    organization: 'Stanford University',
+    dates: '2018 - 2022',
+  },
+];
+
+const SPEAKING: readonly CareerEntry[] = [
+  {
+    title: 'Engineers are Users Too: A Case Study in Design Thinking for Infrastructure',
+    organization: 'CppCon 2025',
+    dates: 'Sep 2025',
+    bullets: [
+      'Developers interact with systems every day through UIs, APIs, CLIs, error messages, and more. That’s experience.',
+      'Treating it as a design problem isn’t “extra”. It’s how we ship faster, reduce errors, and build tools people love to use.',
+      'Learning a simple UX framework can become a career superpower for engineers.',
+    ],
+    link: { text: 'Watch the talk', href: 'https://www.youtube.com/watch?v=oe_Lke3zaBY' },
+  },
+];
+
+export const careerTabs: readonly CareerTab[] = [
+  { id: 'experience', name: 'Experience', entries: EXPERIENCE },
+  { id: 'education', name: 'Education', entries: EDUCATION },
+  { id: 'speaking', name: 'Speaking', entries: SPEAKING },
   { id: 'volunteering', name: 'Volunteering', entries: [] },
 ];
