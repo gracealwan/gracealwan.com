@@ -6,6 +6,7 @@ import Home from './Home';
 import * as styles from './PageFade.module.css';
 import type { Page } from './pages';
 import UnderConstruction from './UnderConstruction';
+import Writing from './Writing';
 
 const FADE_OUT_MS = 180;
 
@@ -17,6 +18,7 @@ function PageContent({ page }: PageFadeProps) {
   if (page.path === '/') return <Home />;
   if (page.path === '/about') return <About />;
   if (page.path === '/fitness') return <Fitness />;
+  if (page.path === '/writing') return <Writing />;
   return <UnderConstruction title={page.name} />;
 }
 
