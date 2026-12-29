@@ -13,19 +13,23 @@ const CYCLING =
 const EVERYTHING_ELSE =
   'And if that wasn’t enough, my other passions are food (find me on Beli @gracealwan), reading, traveling, and time with friends. Nice to virtually meet you!';
 
-const PARAGRAPHS = [INTRO, ENGINEERING, SWIMMING, CYCLING, EVERYTHING_ELSE];
+const AFTER_PHOTO = [ENGINEERING, SWIMMING, CYCLING, EVERYTHING_ELSE];
 
-// The photo is framed as one big keycap, to match the keys in the title.
+// The photo is framed as one big keycap, to match the keys in the title. It follows the
+// intro on phones; wider screens move it beside the text.
 export default function About() {
   return (
     <main className={styles.page}>
-      <Keys text="About" />
+      <div className={styles.prose}>
+        <Keys text="About" />
+        <p className={styles.greeting}>Hi! I’m Grace.</p>
+        <p>{INTRO}</p>
+      </div>
       <div className={styles['photo-key']}>
-        <img className={styles.photo} src={photo} alt="Grace smiling, sitting with a laptop on her lap" />
+        <img className={styles.photo} src={photo} alt="Grace smiling" />
       </div>
       <div className={styles.prose}>
-        <p className={styles.greeting}>Hi! I’m Grace.</p>
-        {PARAGRAPHS.map((text) => (
+        {AFTER_PHOTO.map((text) => (
           <p key={text}>{text}</p>
         ))}
       </div>

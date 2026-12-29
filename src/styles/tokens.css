@@ -449,7 +449,6 @@
   --width-prose: 36rem;
   --width-about: 68rem;
   --width-photo: min(24rem, 50vh);
-  --width-photo-phone: 16rem;
   --space-about-gap: clamp(2rem, 5vw, 4.5rem);
   --space-about-end: calc(var(--space-menu-clearance) + 4rem);
   --width-key-frame: 3px;
