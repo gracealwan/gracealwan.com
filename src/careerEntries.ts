@@ -1,4 +1,8 @@
+import bloomberg from './assets/images/logos/bloomberg.svg';
+import cppcon from './assets/images/logos/cppcon.webp';
+import goblins from './assets/images/logos/goblins.webp';
 import microsoft from './assets/images/logos/microsoft.svg';
+import rex from './assets/images/logos/rex.webp';
 import snap from './assets/images/logos/snap.svg';
 import stanford from './assets/images/logos/stanford.webp';
 
@@ -26,6 +30,7 @@ const EXPERIENCE: readonly CareerEntry[] = [
   {
     title: 'Founding Product Engineer',
     organization: 'Goblins',
+    logo: goblins,
     place: 'New York',
     dates: 'Jan 2026 - Jul 2026',
     badge: 'Seed Startup',
@@ -41,6 +46,7 @@ const EXPERIENCE: readonly CareerEntry[] = [
   {
     title: 'Software Engineer',
     organization: 'Bloomberg',
+    logo: bloomberg,
     place: 'New York',
     dates: 'Aug 2023 - Jan 2026',
     bullets: [
@@ -66,6 +72,7 @@ const EXPERIENCE: readonly CareerEntry[] = [
   {
     title: 'Frontend Engineer Intern',
     organization: 'REX',
+    logo: rex,
     dates: 'Sep 2020 - Dec 2020',
     bullets: [
       'Rapidly learned and began contributing as a website developer on the Product team, with extensive use of React, Material UI, JavaScript, and JSX, as well as legacy work in CSS.',
@@ -105,6 +112,7 @@ const SPEAKING: readonly CareerEntry[] = [
   {
     title: 'Engineers are Users Too: A Case Study in Design Thinking for Infrastructure',
     organization: 'CppCon 2025',
+    logo: cppcon,
     dates: 'Sep 2025',
     bullets: [
       'Developers interact with systems every day through UIs, APIs, CLIs, error messages, and more. That’s experience.',
