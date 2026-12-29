@@ -459,7 +459,13 @@
   /* Career page */
   --width-career: 48rem;
   --width-card-side: 0.375rem;
+  --size-card-logo: 3.5rem;
+  --logo-tile: #FFF;
   --font-size-card-title: 1.25rem;
+
+  /* Contact page */
+  --size-contact-icon: 1.5rem;
+  --size-copy-icon: 1.125rem;
 
   /* Writing page */
   --width-article: 48rem;

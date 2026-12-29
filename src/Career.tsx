@@ -2,9 +2,10 @@ import * as styles from './Career.module.css';
 import { careerTabs, type CareerEntry } from './careerEntries';
 import Keys from './Keys';
 
-function EntryCard({ title, organization, place, dates, badge, bullets, link }: CareerEntry) {
+function EntryCard({ title, organization, place, dates, badge, logo, bullets, link }: CareerEntry) {
   return (
     <li className={styles.card}>
+      {logo && <img className={styles.logo} src={logo} alt="" />}
       <p className={styles.dates}>{dates}</p>
       <h3 className={styles.title}>{title}</h3>
       {organization && (
@@ -52,7 +53,6 @@ export default function Career() {
       {careerTabs.map(({ id, name, entries }) => (
         <section key={id} className={styles.panel} data-tab={id} aria-label={name}>
           <h2 className={styles['panel-title']}>{name}</h2>
-          {entries.length === 0 && <p className={styles.empty}>Under Construction</p>}
           <ul className={styles.cards}>
             {entries.map((entry) => (
               <EntryCard key={`${entry.title} ${entry.dates}`} {...entry} />

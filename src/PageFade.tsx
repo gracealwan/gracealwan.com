@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import About from './About';
 import Career from './Career';
+import Contact from './Contact';
 import Home from './Home';
 import * as styles from './PageFade.module.css';
 import type { Page } from './pages';
@@ -18,6 +19,7 @@ function PageContent({ page }: PageFadeProps) {
   if (page.path === '/') return <Home />;
   if (page.path === '/about') return <About />;
   if (page.path === '/career') return <Career />;
+  if (page.path === '/contact') return <Contact />;
   if (page.path === '/writing') return <Writing />;
   return <UnderConstruction title={page.name} />;
 }

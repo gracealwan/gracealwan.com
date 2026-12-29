@@ -1,3 +1,7 @@
+import microsoft from './assets/images/logos/microsoft.svg';
+import snap from './assets/images/logos/snap.svg';
+import stanford from './assets/images/logos/stanford.webp';
+
 // Everything on the Career page, newest first within each tab.
 export interface CareerEntry {
   title: string;
@@ -5,6 +9,7 @@ export interface CareerEntry {
   place?: string;
   dates: string;
   badge?: string;
+  logo?: string;
   bullets?: readonly string[];
   link?: { text: string; href: string };
 }
@@ -17,13 +22,13 @@ interface CareerTab {
 }
 
 const EXPERIENCE: readonly CareerEntry[] = [
-  { title: 'Coming soon', dates: 'Jan 2027' },
+  { title: 'To Be Announced!', dates: 'Jan 2027' },
   {
     title: 'Founding Product Engineer',
     organization: 'Goblins',
     place: 'New York',
     dates: 'Jan 2026 - Jul 2026',
-    badge: 'Small Startup',
+    badge: 'Seed Startup',
     bullets: [
       'AI math tutoring platform with multimodal AI integration serving thousands of students. TypeScript monorepo, Effect backend, Zero client sync, SST managed infrastructure.',
       'Owned conversion and activation PLG motions, 4x-ing our conversion rate in 3 months.',
@@ -50,6 +55,7 @@ const EXPERIENCE: readonly CareerEntry[] = [
   {
     title: 'Software Engineering Intern',
     organization: 'Snap Inc.',
+    logo: snap,
     place: 'New York',
     dates: 'Jun 2022 - Sep 2022',
     bullets: [
@@ -69,6 +75,7 @@ const EXPERIENCE: readonly CareerEntry[] = [
   {
     title: 'Explore Intern',
     organization: 'Microsoft',
+    logo: microsoft,
     dates: 'Jun 2020 - Sep 2020',
     bullets: [
       'Interned with the Azure Front Door team, under the Cloud & AI organization.',
@@ -83,11 +90,13 @@ const EDUCATION: readonly CareerEntry[] = [
   {
     title: 'Master of Science, Computer Science',
     organization: 'Stanford University',
+    logo: stanford,
     dates: 'May 2021 - May 2023',
   },
   {
     title: 'Bachelor’s degree, Computer Science',
     organization: 'Stanford University',
+    logo: stanford,
     dates: '2018 - 2022',
   },
 ];
@@ -106,9 +115,29 @@ const SPEAKING: readonly CareerEntry[] = [
   },
 ];
 
+const VOLUNTEERING: readonly CareerEntry[] = [
+  {
+    title: 'NYC Admissions Interviewer & Outreach Committee Member',
+    organization: 'Stanford University',
+    logo: stanford,
+    dates: 'Aug 2026 - Present',
+    bullets: [
+      'Conducts interviews for undergraduate admission to Stanford University for the NYC Metro area.',
+      'Recruits fellow alumni to participate in our high school mentorship, speaking, and more.',
+    ],
+  },
+  {
+    title: 'NYC Alumni Event Coordinator',
+    organization: 'Stanford University',
+    logo: stanford,
+    dates: 'Mar 2026 - Present',
+    bullets: ['Hosts, manages, and markets events for Stanford Alumni in New York.'],
+  },
+];
+
 export const careerTabs: readonly CareerTab[] = [
   { id: 'experience', name: 'Experience', entries: EXPERIENCE },
   { id: 'education', name: 'Education', entries: EDUCATION },
   { id: 'speaking', name: 'Speaking', entries: SPEAKING },
-  { id: 'volunteering', name: 'Volunteering', entries: [] },
+  { id: 'volunteering', name: 'Volunteering', entries: VOLUNTEERING },
 ];

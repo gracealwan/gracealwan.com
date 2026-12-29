@@ -69,10 +69,6 @@
   clip-path: inset(50%);
 }
 
-.empty {
-  margin: 0;
-}
-
 .cards {
   display: grid;
   gap: var(--space-4);
@@ -89,6 +85,21 @@
   border-bottom-width: var(--width-card-side);
   border-radius: var(--radius-key-frame);
   background: var(--bg);
+}
+
+/* Floated so the heading lines wrap around it. White in both themes, since most
+   logos are drawn for a white background. */
+.logo {
+  float: right;
+  box-sizing: border-box;
+  width: var(--size-card-logo);
+  height: var(--size-card-logo);
+  margin: 0 0 var(--space-2) var(--space-4);
+  padding: var(--space-1);
+  border: var(--border-width-thin) solid var(--shadow-3);
+  border-radius: var(--radius-card);
+  background: var(--logo-tile);
+  object-fit: contain;
 }
 
 .dates {
