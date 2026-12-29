@@ -441,6 +441,21 @@
     max(0rem, var(--offset-pool-y) - var(--inset-pool-bottom))
     max(0rem, var(--size-pool) + var(--inset-pool-right) - var(--offset-pool-x) - 100vw);
 
+  /* About page */
+  --size-full: 100%;
+  --font-size-keys: clamp(2.25rem, 4vw, 3rem);
+  --font-size-prose: 1.125rem;
+  --line-height-prose: 1.65;
+  --width-prose: 36rem;
+  --width-about: 68rem;
+  --width-photo: min(24rem, 50vh);
+  --space-about-gap: clamp(2rem, 5vw, 4.5rem);
+  --space-about-end: calc(var(--space-menu-clearance) + 4rem);
+  --width-key-frame: 3px;
+  --width-key-frame-side: 0.75rem;
+  --radius-key-frame: 1rem;
+  --radius-key-frame-face: 0.75rem;
+
   /* Native scrollbars and form controls follow the active theme. */
   color-scheme: light;
 }

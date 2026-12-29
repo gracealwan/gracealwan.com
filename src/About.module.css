@@ -1,0 +1,86 @@
+/* One column on phones, with the photo between the intro and the rest. From md up
+   the photo moves to the left of all the text. */
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--width-about);
+  padding-bottom: var(--space-about-end);
+  font-size: var(--font-size-prose);
+  line-height: var(--line-height-prose);
+}
+
+/* A keycap frame, thicker on the right and bottom like the title's keys. */
+.photo-key {
+  box-sizing: border-box;
+  max-width: var(--width-prose);
+  border: var(--width-key-frame) solid var(--heading);
+  border-right-width: var(--width-key-frame-side);
+  border-bottom-width: var(--width-key-frame-side);
+  border-radius: var(--radius-key-frame);
+  background: var(--heading);
+}
+
+.photo {
+  display: block;
+  width: var(--size-full);
+  height: auto;
+  border-radius: var(--radius-key-frame-face);
+
+  /* Phones crop to head and shoulders, ending above the laptop. */
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--width-prose);
+}
+
+.prose h1 {
+  /* The title sits closer to the greeting than paragraphs do to each other. */
+  margin-bottom: calc(var(--space-4) - var(--space-6));
+}
+
+.prose p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.greeting {
+  font-weight: var(--font-weight-bold);
+}
+
+@media (width >= 48rem) {
+  .page {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-about-gap);
+    align-items: start;
+
+    /* Keeps the text clear of the light bulb, which stays put as the page scrolls. */
+    padding-right: calc(var(--size-bulb) + var(--space-6));
+  }
+
+  .prose {
+    grid-column: 2;
+  }
+
+  .photo-key {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    max-width: var(--width-photo);
+  }
+
+  .photo {
+    aspect-ratio: auto;
+  }
+}
+
+@media (width >= 64rem) {
+  .photo-key {
+    position: sticky;
+    top: var(--space-page-top-wide);
+  }
+}

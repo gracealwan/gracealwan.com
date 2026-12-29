@@ -1,0 +1,16 @@
+/* Still keycaps for page titles: the home title's look without its motion. */
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-title-row) var(--space-title-word);
+  margin: var(--space-title-ink-offset) 0 0 var(--space-title-ink-offset);
+  color: var(--heading);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-keys);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-display);
+}
+
+.word {
+  white-space: nowrap;
+}
