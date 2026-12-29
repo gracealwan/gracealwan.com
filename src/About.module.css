@@ -1,0 +1,217 @@
+.page,
+.poolside {
+  font-size: var(--font-size-prose);
+  line-height: var(--line-height-prose);
+}
+
+.page {
+  box-sizing: border-box;
+  width: var(--size-full);
+  padding-bottom: var(--space-about-end);
+}
+
+.page p,
+.poolside p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.page img {
+  display: block;
+  width: var(--size-full);
+  height: auto;
+}
+
+/* 1: the photo as a keycap, thicker on the right and bottom like the title's keys. */
+.beside {
+  display: grid;
+  gap: var(--space-about-gap);
+  max-width: var(--width-about);
+}
+
+.photo-key {
+  box-sizing: border-box;
+  max-width: var(--width-photo);
+  border: var(--width-key-frame) solid var(--heading);
+  border-right-width: var(--width-key-frame-side);
+  border-bottom-width: var(--width-key-frame-side);
+  border-radius: var(--radius-key-frame);
+  background: var(--heading);
+}
+
+.photo-key img {
+  border-radius: var(--radius-key-frame-face);
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--width-prose);
+}
+
+/* 2: the home page's pool fills the first screen. The hero cancels the page's
+   padding so the pool lands exactly where it does on the home page. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  box-sizing: border-box;
+  min-height: var(--height-hero-narrow);
+  margin: calc(-1 * var(--space-page-top-narrow)) calc(-1 * var(--space-page)) 0;
+  padding: var(--space-page-top-narrow) var(--space-page) 0;
+}
+
+.hero-text {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--width-prose-hero);
+}
+
+.lead {
+  font-weight: var(--font-weight-bold);
+}
+
+/* The pool's own box (Pool.module.css), so the cutout can be placed against it. */
+.deck {
+  position: absolute;
+  right: var(--inset-pool-right);
+  bottom: var(--inset-pool-bottom);
+  z-index: var(--z-index-behind);
+  width: var(--size-pool);
+  aspect-ratio: 4146.8 / 1185.23;
+  translate: var(--offset-pool-x) var(--offset-pool-y);
+}
+
+.sitter {
+  position: absolute;
+  top: var(--inset-sitter-top);
+  left: var(--inset-sitter-left);
+  width: var(--width-sitter);
+  height: auto;
+  translate: var(--offset-sitter);
+}
+
+.columns {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--width-prose);
+  padding: var(--space-about-gap) 0 var(--space-about-end);
+}
+
+/* 3 */
+.chapters {
+  display: grid;
+  gap: var(--space-about-gap);
+}
+
+.photo-small {
+  max-width: var(--width-photo-small);
+  border-radius: var(--radius-card);
+}
+
+.chapter-list {
+  display: grid;
+  gap: var(--space-about-gap);
+}
+
+.chapter {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--width-prose);
+}
+
+/* 4 */
+.plain {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--width-prose);
+  margin: 0 auto;
+}
+
+.title {
+  margin: 0;
+  color: var(--heading);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-display);
+}
+
+.page .photo-wide {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 14%;
+  border-radius: var(--radius-card);
+}
+
+@media (width < 48rem) {
+  /* Phones crop the pool's corner off to the left, so center it under the cutout.
+     The shader's trim is worked out for the home page's placement; use the whole box. */
+  .hero {
+    --offset-pool-x: var(--offset-pool-x-centered);
+    --inset-pool-shader: 0;
+  }
+
+  .photo-key,
+  .photo-small {
+    max-width: var(--width-photo-phone);
+  }
+}
+
+@media (width >= 48rem) {
+  .beside {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+
+  .chapter {
+    grid-template-columns: var(--width-chapter) minmax(0, 1fr);
+    max-width: none;
+  }
+}
+
+@media (width >= 64rem) {
+  .photo-key,
+  .photo-small {
+    position: sticky;
+    top: var(--space-page-top-wide);
+  }
+
+  .prose h1 {
+    font-size: var(--font-size-keys-line);
+  }
+
+  .hero {
+    min-height: var(--height-hero-wide);
+    margin-top: calc(-1 * var(--space-page-top-wide));
+    padding-top: var(--space-page-top-wide);
+  }
+
+  .columns {
+    display: block;
+    max-width: none;
+    columns: 2;
+    column-gap: var(--space-about-gap);
+  }
+
+  .columns p {
+    break-inside: avoid;
+  }
+
+  .columns p + p {
+    margin-top: var(--space-6);
+  }
+
+  .chapters {
+    grid-template-columns: minmax(0, 1fr) var(--width-photo-small);
+    max-width: var(--width-about);
+  }
+
+  .photo-small {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .chapter-list {
+    grid-row: 1;
+  }
+}

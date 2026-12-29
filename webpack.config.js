@@ -35,6 +35,11 @@ module.exports = (_env, argv) => ({
         type: 'asset/resource',
         generator: { filename: 'fonts/[name].[contenthash:8][ext]' },
       },
+      {
+        test: /\.webp$/,
+        type: 'asset/resource',
+        generator: { filename: 'images/[name].[contenthash:8][ext]' },
+      },
     ],
   },
   plugins: [

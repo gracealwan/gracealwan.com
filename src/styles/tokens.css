@@ -441,6 +441,37 @@
     max(0rem, var(--offset-pool-y) - var(--inset-pool-bottom))
     max(0rem, var(--size-pool) + var(--inset-pool-right) - var(--offset-pool-x) - 100vw);
 
+  /* About page */
+  --size-full: 100%;
+  --font-size-keys: clamp(2.25rem, 4vw, 3rem);
+  --font-size-keys-line: 2.5rem;
+  --font-size-keys-small: 1.75rem;
+  --font-size-prose: 1.125rem;
+  --line-height-prose: 1.65;
+  --width-prose: 36rem;
+  --width-prose-hero: 27rem;
+  --width-about: 68rem;
+  --width-photo: 24rem;
+  --width-photo-phone: 16rem;
+  --width-photo-small: 18rem;
+  --width-chapter: 11rem;
+  --space-about-gap: clamp(2rem, 5vw, 4.5rem);
+  --space-about-end: calc(var(--space-menu-clearance) + 4rem);
+  --width-key-frame: 3px;
+  --width-key-frame-side: 0.75rem;
+  --radius-key-frame: 1rem;
+  --radius-key-frame-face: 0.75rem;
+
+  /* Where the cutout sits on the pool: the corner of the deck, as a share of the
+     pool's box, and the point in the photo (just under the laptop) that rests on it. */
+  --width-sitter: clamp(17rem, min(29vw, 46vh), 26rem);
+  --inset-sitter-left: 65.99%;
+  --inset-sitter-top: 2%;
+  --offset-sitter: -58% -90%;
+  --height-hero-narrow: max(100svh, 68rem);
+  --height-hero-wide: max(100vh, 48rem);
+  --offset-pool-x-centered: calc(var(--inset-pool-right) + 0.3401 * var(--size-pool) - 50vw);
+
   /* Native scrollbars and form controls follow the active theme. */
   color-scheme: light;
 }
