@@ -461,6 +461,10 @@
   --width-card-side: 0.375rem;
   --font-size-card-title: 1.25rem;
 
+  /* Writing page */
+  --width-article: 48rem;
+  --space-writing-gap: 2.5rem;
+
   /* Native scrollbars and form controls follow the active theme. */
   color-scheme: light;
 }

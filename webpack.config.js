@@ -60,5 +60,14 @@ module.exports = (_env, argv) => ({
     },
     port: 3000,
     historyApiFallback: true,
+    // Stands in for api/feed.mjs, which only runs on Vercel.
+    proxy: [
+      {
+        context: ['/api/feed'],
+        target: 'https://gracealwan.substack.com',
+        pathRewrite: { '^/api/feed': '/feed' },
+        changeOrigin: true,
+      },
+    ],
   },
 });

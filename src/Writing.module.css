@@ -1,0 +1,108 @@
+/* The About page's look: the same text, with each article's photo in a keycap frame. */
+.page {
+  display: grid;
+  gap: var(--space-writing-gap);
+  align-content: start;
+  max-width: var(--width-about);
+  padding-bottom: var(--space-about-end);
+  font-size: var(--font-size-prose);
+  line-height: var(--line-height-prose);
+}
+
+.page p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--width-prose);
+}
+
+.link {
+  color: var(--accent-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.articles {
+  display: grid;
+  gap: var(--space-writing-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Positioned so the title's link can stretch over the whole preview. */
+.article {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--width-prose);
+}
+
+/* The same frame as the photo on About. */
+.image-key {
+  box-sizing: border-box;
+  border: var(--width-key-frame) solid var(--heading);
+  border-right-width: var(--width-key-frame-side);
+  border-bottom-width: var(--width-key-frame-side);
+  border-radius: var(--radius-key-frame);
+  background: var(--heading);
+}
+
+/* The fixed shape holds the photo's place until it loads. */
+.image {
+  display: block;
+  width: var(--size-full);
+  height: auto;
+  border-radius: var(--radius-key-frame-face);
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.text {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: var(--font-weight-bold);
+  text-wrap: balance;
+}
+
+.title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.title-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.article:hover .title-link {
+  text-decoration: underline;
+}
+
+.date {
+  font-size: var(--font-size-body);
+  opacity: var(--opacity-muted);
+}
+
+@media (width >= 48rem) {
+  .page {
+    /* Keeps the text clear of the light bulb, which stays put as the page scrolls. */
+    padding-right: calc(var(--size-bulb) + var(--space-6));
+  }
+
+  .article {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: var(--space-6);
+    max-width: var(--width-article);
+  }
+}

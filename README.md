@@ -17,6 +17,12 @@ Pages are listed in `src/pages.ts`. The build emits an HTML file for each, and t
 shows them in that order (add an icon in `src/Menu.tsx`). Pages without content yet
 show `src/UnderConstruction.tsx`.
 
+## Articles on the Writing page
+
+The Writing page lists whatever is in the Substack RSS feed, so publishing there is all it
+takes. Substack blocks other sites from reading the feed in the browser, so the page asks
+`api/feed.mjs`, a Vercel function that passes it along and caches it for 15 minutes.
+
 ## Cutting a new major version
 
 The version button (bottom-right) reads from `src/versions.ts`, a hand-maintained
