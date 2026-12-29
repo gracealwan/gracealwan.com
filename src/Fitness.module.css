@@ -1,15 +1,65 @@
+/* One column, with the photos between the intro and the classes. From lg up the photos
+   move to the right of all the text. */
 .page {
   display: grid;
   gap: var(--space-6);
-  max-width: var(--width-prose);
   padding-bottom: var(--space-about-end);
   font-size: var(--font-size-prose);
   line-height: var(--line-height-prose);
 }
 
-.page h1 {
+.prose {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--width-prose);
+}
+
+.prose h1 {
   /* As on About, the title sits closer to the greeting than paragraphs do to each other. */
   margin-bottom: calc(var(--space-4) - var(--space-6));
+}
+
+/* A pile of keycaps, placed as percentages so it keeps its shape at any size. */
+.photos {
+  position: relative;
+  width: var(--size-full);
+  max-width: var(--width-photo-pile);
+  aspect-ratio: 1;
+}
+
+/* Thicker on the right and bottom, like the title's keys. */
+.photo {
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--width-pile-photo);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: var(--width-key-frame) solid var(--key);
+  border-right-width: var(--width-key-frame-side);
+  border-bottom-width: var(--width-key-frame-side);
+  border-radius: var(--radius-key-frame);
+  background: var(--key);
+}
+
+.photo:nth-child(1) {
+  --key: var(--yellow);
+
+  inset: var(--inset-pile-1);
+  rotate: -7deg;
+}
+
+.photo:nth-child(2) {
+  --key: var(--pink-light);
+
+  inset: var(--inset-pile-2);
+  rotate: 6deg;
+}
+
+.photo:nth-child(3) {
+  --key: var(--pink);
+
+  inset: var(--inset-pile-3);
+  rotate: -3deg;
 }
 
 .page p {
@@ -60,5 +110,22 @@
   .page {
     /* Keeps the text clear of the light bulb, which stays put as the page scrolls. */
     padding-right: calc(var(--size-bulb) + var(--space-6));
+  }
+}
+
+@media (width >= 64rem) {
+  .page {
+    grid-template-columns: minmax(0, var(--width-prose)) minmax(0, var(--width-photo-pile));
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-about-gap);
+  }
+
+  .prose {
+    grid-column: 1;
+  }
+
+  .photos {
+    grid-row: 1 / span 2;
+    grid-column: 2;
   }
 }

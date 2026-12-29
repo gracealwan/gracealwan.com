@@ -464,6 +464,13 @@
   --width-article: 48rem;
   --space-writing-gap: 2.5rem;
 
+  /* Fitness page photo pile */
+  --width-photo-pile: 32rem;
+  --width-pile-photo: 54%;
+  --inset-pile-1: 3% auto auto 2%;
+  --inset-pile-2: 12% 2% auto auto;
+  --inset-pile-3: 45% auto auto 21%;
+
   /* Native scrollbars and form controls follow the active theme. */
   color-scheme: light;
 }
