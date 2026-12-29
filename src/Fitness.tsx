@@ -1,34 +1,25 @@
 import { MapPin } from 'lucide-react';
-import flexPhoto from './assets/images/fitness-flex.webp';
-import laughPhoto from './assets/images/fitness-laugh.webp';
-import smilePhoto from './assets/images/fitness-smile.webp';
+import * as layout from './About.module.css';
+import photo from './assets/images/fitness.webp';
 import ClassTime from './ClassTime';
 import * as styles from './Fitness.module.css';
 import Keys from './Keys';
 import { followLink } from './router';
 
 const INTRO =
-  'After 2 years of working towards this goal, I am officially one of New York’s newest fitness instructors. The NY fitness industry is really competitive and really interesting, so ';
+  'After 2 years of training and auditioning all around the city, I am officially one of New York’s newest fitness instructors. The NY fitness industry is really competitive and really interesting, so ';
 
 const GRIND_HOUSE_CLASSES = [
   { id: 'manhattan', time: 'Cycle: Wednesdays 7am', area: 'MNHTTN', address: '47 W 17th St, New York, NY 10011' },
   { id: 'brooklyn', time: 'Cycle: Mondays 7:30am', area: 'BK', address: '203 Berry St, Brooklyn, NY 11249' },
 ];
 
-const PHOTOS = [
-  { src: smilePhoto, alt: 'Grace smiling with hands on hips' },
-  { src: laughPhoto, alt: 'Grace laughing with hands on head' },
-  { src: flexPhoto, alt: 'Grace flexing both arms' },
-];
-
-// The photos are a loose pile of tilted keycaps. They follow the intro on phones; wide
-// screens move them beside the text.
+// Laid out like About, so the two pages match.
 export default function Fitness() {
   return (
-    <main className={styles.page}>
-      <div className={styles.prose}>
+    <main className={layout.page}>
+      <div className={layout.prose}>
         <Keys text="Fitness" />
-        <p className={styles.greeting}>Train with me!</p>
         <p>
           {INTRO}
           <a href="/contact" className={styles.link} onClick={followLink}>
@@ -37,12 +28,10 @@ export default function Fitness() {
           if you’d like to learn more!
         </p>
       </div>
-      <div className={styles.photos}>
-        {PHOTOS.map(({ src, alt }) => (
-          <img key={src} className={styles.photo} src={src} alt={alt} />
-        ))}
+      <div className={layout['photo-key']}>
+        <img className={layout.photo} src={photo} alt="Grace smiling with arms crossed" />
       </div>
-      <div className={styles.prose}>
+      <div className={layout.prose}>
         <p>You can train with me here:</p>
         <section className={styles.studio}>
           <h2>Grind House</h2>
