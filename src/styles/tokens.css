@@ -456,6 +456,10 @@
   --radius-key-frame: 1rem;
   --radius-key-frame-face: 0.75rem;
 
+  /* Writing page */
+  --width-article: 48rem;
+  --space-writing-gap: 2.5rem;
+
   /* Native scrollbars and form controls follow the active theme. */
   color-scheme: light;
 }
