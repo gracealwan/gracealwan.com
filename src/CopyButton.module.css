@@ -1,0 +1,29 @@
+.button {
+  display: inline-flex;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  color: inherit;
+  cursor: pointer;
+}
+
+.icon {
+  width: var(--size-copy-icon);
+  height: var(--size-copy-icon);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    color: var(--accent-text);
+  }
+}
+
+.button:focus-visible {
+  outline: var(--border-width-focus) solid var(--link);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.message {
+  font-size: var(--font-size-body);
+}

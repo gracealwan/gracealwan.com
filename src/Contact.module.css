@@ -1,0 +1,76 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--width-prose);
+  padding-bottom: var(--space-about-end);
+  font-size: var(--font-size-prose);
+  line-height: var(--line-height-prose);
+}
+
+.page h1 {
+  /* The title sits closer to the greeting than paragraphs do to each other. */
+  margin-bottom: calc(var(--space-4) - var(--space-6));
+}
+
+.page p {
+  margin: 0;
+}
+
+.page .greeting {
+  margin-bottom: calc(var(--space-2) - var(--space-6));
+  font-weight: var(--font-weight-bold);
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.email a {
+  color: var(--accent-text);
+  font-weight: var(--font-weight-bold);
+  text-underline-offset: var(--distance-nudge);
+}
+
+.socials {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Small keycaps, thicker on the right and bottom like the title's keys. */
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-contact-key);
+  height: var(--size-contact-key);
+  border: var(--width-key-frame) solid var(--heading);
+  border-right-width: var(--width-contact-key-side);
+  border-bottom-width: var(--width-contact-key-side);
+  border-radius: var(--radius-key-frame-face);
+  background: var(--bg);
+  color: var(--heading);
+}
+
+.logo {
+  width: var(--size-contact-icon);
+  height: var(--size-contact-icon);
+  fill: currentcolor;
+}
+
+@media (hover: hover) {
+  .social:hover {
+    background: var(--surface-card);
+  }
+}
+
+.email a:focus-visible,
+.social:focus-visible {
+  outline: var(--border-width-focus) solid var(--link);
+  outline-offset: var(--focus-ring-offset);
+}
