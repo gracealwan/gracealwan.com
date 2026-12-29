@@ -1,6 +1,7 @@
 import * as styles from './About.module.css';
 import photo from './assets/images/grace.webp';
 import Keys from './Keys';
+import PhotoKey from './PhotoKey';
 
 const INTRO =
   'I am a Strategic FDE by day and a fitness instructor by night (and very early mornings!). I moved to NYC right after graduating from Stanford University and haven’t looked back - the city has my heart!';
@@ -25,9 +26,15 @@ export default function About() {
         <p className={styles.greeting}>Hi! I’m Grace.</p>
         <p>{INTRO}</p>
       </div>
-      <div className={styles['photo-key']}>
-        <img className={styles.photo} src={photo} alt="Grace smiling" />
-      </div>
+      {/* The size holds the photo's place while it loads. */}
+      <PhotoKey
+        frameClassName={styles['photo-key']}
+        className={styles.photo}
+        src={photo}
+        width="1000"
+        height="1500"
+        alt="Grace smiling"
+      />
       <div className={styles.prose}>
         {AFTER_PHOTO.map((text) => (
           <p key={text}>{text}</p>

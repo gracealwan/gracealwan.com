@@ -1,0 +1,22 @@
+/* A keycap frame, thicker on the right and bottom like the title's keys. */
+.frame {
+  box-sizing: border-box;
+  border: var(--width-key-frame) solid var(--heading);
+  border-right-width: var(--width-key-frame-side);
+  border-bottom-width: var(--width-key-frame-side);
+  border-radius: var(--radius-key-frame);
+  background: var(--heading);
+  opacity: 0;
+  transition: opacity var(--duration-photo-in) ease-out;
+}
+
+.frame[data-loaded] {
+  opacity: 1;
+}
+
+.photo {
+  display: block;
+  width: var(--size-full);
+  height: auto;
+  border-radius: var(--radius-key-frame-face);
+}

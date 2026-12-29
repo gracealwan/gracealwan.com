@@ -1,0 +1,88 @@
+/* One column on phones, ending with the full-length photo. From md up the photo moves to
+   the right of the text. */
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--width-about);
+  padding-bottom: var(--space-about-end);
+  font-size: var(--font-size-prose);
+  line-height: var(--line-height-prose);
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+  max-width: var(--width-prose);
+}
+
+.prose h1 {
+  /* As on About, the title sits closer to the text than paragraphs do to each other. */
+  margin-bottom: calc(var(--space-4) - var(--space-6));
+}
+
+.prose p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.photo-key {
+  max-width: var(--width-prose);
+}
+
+.link {
+  color: var(--accent-text);
+  text-underline-offset: var(--focus-ring-offset);
+}
+
+.link:focus-visible {
+  border-radius: var(--radius-small);
+  outline: var(--border-width-thin) solid var(--link);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.studio h2 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: var(--font-weight-bold);
+}
+
+.classes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The dotted underline and pin hint that there is an address to see. */
+.area {
+  text-decoration: underline dotted;
+  text-underline-offset: var(--space-1);
+}
+
+.pin {
+  margin-left: var(--space-1);
+  color: var(--heading);
+  vertical-align: -0.125em;
+}
+
+@media (width >= 48rem) {
+  .page {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: var(--space-about-gap);
+    align-items: start;
+
+    /* Keeps the page clear of the light bulb, which stays put as the page scrolls. */
+    padding-right: calc(var(--size-bulb) + var(--space-6));
+  }
+
+  .photo-key {
+    max-width: var(--width-photo);
+  }
+
+  /* Crops to the hips, so the photo and the text are about the same height. */
+  .photo {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top;
+  }
+}

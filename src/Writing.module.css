@@ -41,22 +41,8 @@
   max-width: var(--width-prose);
 }
 
-/* The same frame as the photo on About. */
-.image-key {
-  box-sizing: border-box;
-  border: var(--width-key-frame) solid var(--heading);
-  border-right-width: var(--width-key-frame-side);
-  border-bottom-width: var(--width-key-frame-side);
-  border-radius: var(--radius-key-frame);
-  background: var(--heading);
-}
-
 /* The fixed shape holds the photo's place until it loads. */
 .image {
-  display: block;
-  width: var(--size-full);
-  height: auto;
-  border-radius: var(--radius-key-frame-face);
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }

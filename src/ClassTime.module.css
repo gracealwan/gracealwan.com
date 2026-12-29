@@ -1,0 +1,58 @@
+.root {
+  display: inline-block;
+
+  /* Each card finds its own trigger, not the last one on the page. */
+  anchor-scope: --class-time;
+}
+
+.trigger {
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  anchor-name: --class-time;
+}
+
+/* Beside the class time where it fits, so it doesn't cover the other one; above it on phones, clear of the menu.
+   Browsers without anchor positioning show the card just above the menu. */
+.card {
+  position: fixed;
+  inset: auto 0 calc(var(--space-menu-clearance) + var(--space-4));
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width-thin) solid var(--shadow-3);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  color: inherit;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+@supports (anchor-scope: --class-time) and (position-area: top) {
+  .card {
+    position-anchor: --class-time;
+    position-area: right;
+    position-try-fallbacks: top span-right, bottom span-right;
+    inset: auto;
+    margin: 0 0 0 var(--space-2);
+
+    /* Without this the card squeezes in beside the time rather than moving above it. */
+    white-space: nowrap;
+  }
+}
+
+.address {
+  color: inherit;
+  text-underline-offset: var(--focus-ring-offset);
+}
+
+.trigger:focus-visible,
+.address:focus-visible {
+  border-radius: var(--radius-small);
+  outline: var(--border-width-thin) solid var(--link);
+  outline-offset: var(--focus-ring-offset);
+}

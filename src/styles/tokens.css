@@ -359,6 +359,7 @@
   --duration-press: 80ms;
   --duration-theme: 400ms;
   --duration-page-in: 360ms;
+  --duration-photo-in: 500ms;
   --duration-exit-fade: 120ms;
   --duration-exit: 140ms;
   --duration-hover-fade: 150ms;
