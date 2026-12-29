@@ -2,10 +2,18 @@ import * as styles from './Career.module.css';
 import { careerTabs, type CareerEntry } from './careerEntries';
 import Keys from './Keys';
 
-function EntryCard({ title, organization, place, dates, badge, logo, bullets, link }: CareerEntry) {
+function EntryCard({ title, organization, place, dates, badge, logo, blackLogo, bullets, link }: CareerEntry) {
   return (
     <li className={styles.card}>
-      {logo && <img className={styles.logo} src={logo} alt="" />}
+      {logo && (
+        <span className={styles.logo}>
+          <img
+            className={`${styles['logo-image']} ${blackLogo ? styles['logo-black'] : ''}`}
+            src={logo}
+            alt=""
+          />
+        </span>
+      )}
       <p className={styles.dates}>{dates}</p>
       <h3 className={styles.title}>{title}</h3>
       {organization && (

@@ -4,7 +4,7 @@ import goblins from './assets/images/logos/goblins.webp';
 import microsoft from './assets/images/logos/microsoft.svg';
 import rex from './assets/images/logos/rex.webp';
 import snap from './assets/images/logos/snap.svg';
-import stanford from './assets/images/logos/stanford.webp';
+import stanford from './assets/images/logos/stanford.svg';
 
 // Everything on the Career page, newest first within each tab.
 export interface CareerEntry {
@@ -14,6 +14,8 @@ export interface CareerEntry {
   dates: string;
   badge?: string;
   logo?: string;
+  // A plain black logo, flipped to white in dark mode.
+  blackLogo?: boolean;
   bullets?: readonly string[];
   link?: { text: string; href: string };
 }
@@ -47,6 +49,7 @@ const EXPERIENCE: readonly CareerEntry[] = [
     title: 'Software Engineer',
     organization: 'Bloomberg',
     logo: bloomberg,
+    blackLogo: true,
     place: 'New York',
     dates: 'Aug 2023 - Jan 2026',
     bullets: [
