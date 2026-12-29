@@ -1,0 +1,47 @@
+import { MapPin } from 'lucide-react';
+import ClassTime from './ClassTime';
+import * as styles from './Fitness.module.css';
+import Keys from './Keys';
+import { followLink } from './router';
+
+const INTRO =
+  'After 2 years of working towards this goal, I am officially one of New York’s newest fitness instructors. The NY fitness industry is really competitive and really interesting, so ';
+
+const GRINDHOUSE_CLASSES = [
+  { id: 'manhattan', time: 'Wednesdays 7am', area: 'MNHTTN', address: '47 W 17th St, New York, NY 10011' },
+  { id: 'brooklyn', time: 'Mondays 7:30am', area: 'BK', address: '203 Berry St, Brooklyn, NY 11249' },
+];
+
+export default function Fitness() {
+  return (
+    <main className={styles.page}>
+      <Keys text="Fitness" />
+      <p className={styles.greeting}>Train with me!</p>
+      <p>
+        {INTRO}
+        <a href="/contact" className={styles.link} onClick={followLink}>
+          reach out
+        </a>{' '}
+        if you’d like to learn more!
+      </p>
+      <p>You can train with me here:</p>
+      <section className={styles.studio}>
+        <h2>Grindhouse</h2>
+        <ul className={styles.classes}>
+          {GRINDHOUSE_CLASSES.map(({ id, time, area, address }) => (
+            <li key={id}>
+              <ClassTime id={`address-${id}`} address={address}>
+                {time} <span className={styles.area}>{area}</span>
+                <MapPin className={styles.pin} size="1em" aria-hidden="true" />
+              </ClassTime>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className={styles.studio}>
+        <h2>Club Studio</h2>
+        <p>Coming soon!</p>
+      </section>
+    </main>
+  );
+}

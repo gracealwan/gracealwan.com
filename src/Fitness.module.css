@@ -1,0 +1,64 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--width-prose);
+  padding-bottom: var(--space-about-end);
+  font-size: var(--font-size-prose);
+  line-height: var(--line-height-prose);
+}
+
+.page h1 {
+  /* As on About, the title sits closer to the greeting than paragraphs do to each other. */
+  margin-bottom: calc(var(--space-4) - var(--space-6));
+}
+
+.page p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.greeting {
+  font-weight: var(--font-weight-bold);
+}
+
+.link {
+  color: var(--accent-text);
+  text-underline-offset: var(--focus-ring-offset);
+}
+
+.link:focus-visible {
+  border-radius: var(--radius-small);
+  outline: var(--border-width-thin) solid var(--link);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.studio h2 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: var(--font-weight-bold);
+}
+
+.classes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The dotted underline and pin hint that there is an address to see. */
+.area {
+  text-decoration: underline dotted;
+  text-underline-offset: var(--space-1);
+}
+
+.pin {
+  margin-left: var(--space-1);
+  color: var(--heading);
+  vertical-align: -0.125em;
+}
+
+@media (width >= 48rem) {
+  .page {
+    /* Keeps the text clear of the light bulb, which stays put as the page scrolls. */
+    padding-right: calc(var(--size-bulb) + var(--space-6));
+  }
+}
