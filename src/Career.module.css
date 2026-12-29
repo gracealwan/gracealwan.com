@@ -87,25 +87,14 @@
   background: var(--bg);
 }
 
-/* Floated so the heading lines wrap around it. Wordmarks get a wider tile. */
+/* Floated so the heading lines wrap around it. Wordmarks shrink to the maximum width. */
 .logo {
   float: right;
-  display: flex;
-  box-sizing: border-box;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--size-card-logo);
+  max-width: var(--width-card-logo);
   height: var(--size-card-logo);
   margin: 0 0 var(--space-2) var(--space-4);
-  padding: var(--space-2);
-  border-radius: var(--radius-card);
-  background: var(--surface-card);
-}
-
-.logo-image {
-  max-width: var(--width-card-logo);
-  height: var(--size-full);
   object-fit: contain;
+  object-position: right top;
 }
 
 .logo-black {

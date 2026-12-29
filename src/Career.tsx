@@ -6,13 +6,11 @@ function EntryCard({ title, organization, place, dates, badge, logo, blackLogo, 
   return (
     <li className={styles.card}>
       {logo && (
-        <span className={styles.logo}>
-          <img
-            className={`${styles['logo-image']} ${blackLogo ? styles['logo-black'] : ''}`}
-            src={logo}
-            alt=""
-          />
-        </span>
+        <img
+          className={`${styles.logo} ${blackLogo ? styles['logo-black'] : ''}`}
+          src={logo}
+          alt=""
+        />
       )}
       <p className={styles.dates}>{dates}</p>
       <h3 className={styles.title}>{title}</h3>
