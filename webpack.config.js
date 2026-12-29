@@ -3,6 +3,9 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const { pages, pageTitle } = require('./src/pages.ts');
 
+// Photos the page's own HTML starts loading, ahead of the bundle.
+const PAGE_PHOTOS = { '/about': 'grace.webp', '/fitness': 'fitness.webp' };
+
 module.exports = (_env, argv) => ({
   entry: './src/index.tsx',
   output: {
@@ -50,6 +53,7 @@ module.exports = (_env, argv) => ({
           template: './public/index.html',
           filename: path.posix.join('.', page.path, 'index.html'),
           title: pageTitle(page),
+          photo: PAGE_PHOTOS[page.path],
         }),
     ),
     new MiniCssExtractPlugin(),

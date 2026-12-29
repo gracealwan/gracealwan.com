@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { loadArticles, SUBSTACK_URL, type Article } from './articles';
 import Keys from './Keys';
+import PhotoKey from './PhotoKey';
 import * as styles from './Writing.module.css';
 
 const INTRO =
@@ -11,9 +12,7 @@ function ArticlePreview({ article }: { article: Article }) {
   return (
     <li className={styles.article}>
       {article.image && (
-        <div className={styles['image-key']}>
-          <img className={styles.image} src={article.image} alt="" loading="lazy" />
-        </div>
+        <PhotoKey className={styles.image} src={article.image} alt="" loading="lazy" />
       )}
       <div className={styles.text}>
         <h2 className={styles.title}>

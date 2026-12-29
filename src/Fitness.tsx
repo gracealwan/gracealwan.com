@@ -3,6 +3,7 @@ import photo from './assets/images/fitness.webp';
 import ClassTime from './ClassTime';
 import * as styles from './Fitness.module.css';
 import Keys from './Keys';
+import PhotoKey from './PhotoKey';
 import { followLink } from './router';
 
 const INTRO =
@@ -45,9 +46,14 @@ export default function Fitness() {
           <p>Coming soon!</p>
         </section>
       </div>
-      <div className={styles['photo-key']}>
-        <img className={styles.photo} src={photo} alt="Grace smiling with arms crossed" />
-      </div>
+      <PhotoKey
+        frameClassName={styles['photo-key']}
+        className={styles.photo}
+        src={photo}
+        width="1000"
+        height="1750"
+        alt="Grace smiling with arms crossed"
+      />
     </main>
   );
 }

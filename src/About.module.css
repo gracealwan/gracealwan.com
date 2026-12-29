@@ -9,23 +9,11 @@
   line-height: var(--line-height-prose);
 }
 
-/* A keycap frame, thicker on the right and bottom like the title's keys. */
 .photo-key {
-  box-sizing: border-box;
   max-width: var(--width-prose);
-  border: var(--width-key-frame) solid var(--heading);
-  border-right-width: var(--width-key-frame-side);
-  border-bottom-width: var(--width-key-frame-side);
-  border-radius: var(--radius-key-frame);
-  background: var(--heading);
 }
 
 .photo {
-  display: block;
-  width: var(--size-full);
-  height: auto;
-  border-radius: var(--radius-key-frame-face);
-
   /* Phones crop to head and shoulders, ending above the laptop. */
   aspect-ratio: 6 / 5;
   object-fit: cover;
@@ -74,7 +62,7 @@
   }
 
   .photo {
-    aspect-ratio: auto;
+    aspect-ratio: 2 / 3;
   }
 }
 
