@@ -1,8 +1,9 @@
-/* Hangs from the top edge of the page: the cord's box spans from the edge down
-   to the bulb, and the bulb sits below it. LightBulb.tsx draws the cord and
-   swings the bulb around the point where the cord meets the edge. */
+/* Hangs from the top edge of the screen and stays there while the page scrolls.
+   The cord's box spans from the edge down to the bulb, and the bulb sits below it.
+   LightBulb.tsx draws the cord and swings the bulb around the point where the cord
+   meets the edge. */
 .lamp {
-  position: absolute;
+  position: fixed;
   top: 0;
   right: var(--space-page);
   width: var(--size-bulb);
@@ -50,8 +51,9 @@
   height: auto;
 }
 
+/* Filled with the page color so text scrolling behind the bulb doesn't show through. */
 .glass {
-  fill: none;
+  fill: var(--bg);
   stroke: var(--bulb-glass);
 }
 

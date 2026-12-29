@@ -58,6 +58,9 @@
     grid-template-rows: auto 1fr;
     column-gap: var(--space-about-gap);
     align-items: start;
+
+    /* Keeps the text clear of the light bulb, which stays put as the page scrolls. */
+    padding-right: calc(var(--size-bulb) + var(--space-6));
   }
 
   .prose {
